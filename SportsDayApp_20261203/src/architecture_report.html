@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Architecture Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+    </script>
+    <style>
+        .diagram-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            padding: 24px;
+            min-height: 500px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+    <header class="bg-indigo-900 text-white p-6 shadow-md mb-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wide">📦 Gemini Architecture & DB Schema Viewer</h1>
+            <span class="text-xs bg-indigo-700 px-3 py-1 rounded-full text-indigo-200">Static AST Analyzer</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4">
+        <!-- Navigation Tabs -->
+        <div class="flex space-x-4 mb-6 border-b border-slate-200 pb-3">
+            <button onclick="switchTab('modules')" id="tab-modules" class="px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg shadow-sm transition-all duration-150">
+                🌐 Module Dependencies
+            </button>
+            <button onclick="switchTab('schema')" id="tab-schema" class="px-5 py-2.5 bg-slate-200 text-slate-700 font-medium rounded-lg hover:bg-slate-300 transition-all duration-150">
+                🗄️ Database Schema ERD
+            </button>
+        </div>
+
+        <!-- Module Dependencies Section -->
+        <div id="content-modules" class="block space-y-4">
+            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                <p class="text-slate-600 text-sm">This diagram represents imports and structural dependencies across all mapped python modules.</p>
+            </div>
+            <div class="diagram-container">
+                <pre class="mermaid">
+graph TD
+    initial
+    inspect_dbf
+    main
+    registration_form
+    report_manager
+    sync_foxpro --> src.database.connection
+    src.build_app
+    src.main --> src.views.main_window
+    src.main --> src.database.schema
+    src.reset_database --> src.database.connection
+    src.visualize_project
+    src.database.connection
+    src.database.schema --> src.database.connection
+    src.database.sync_foxpro --> src.database.connection
+    src.database
+    src.models.match_model --> src.database.connection
+    src.models.report_model --> src.database.connection
+    src.models
+    src.views.dynamic_analysis_view --> src.database.connection
+    src.views.event_view --> src.views.scheduling_view
+    src.views.event_view --> src.views.scheduling.print_preview
+    src.views.event_view --> src.database.connection
+    src.views.house_view --> src.database.connection
+    src.views.main_window --> src.views.event_view
+    src.views.main_window --> src.views.house_view
+    src.views.main_window --> src.views.team_view
+    src.views.main_window --> src.views.records_standards_view
+    src.views.main_window --> src.views.registration_view
+    src.views.main_window --> src.views.dynamic_analysis_view
+    src.views.main_window --> src.database.connection
+    src.views.main_window --> src.views.reports_view
+    src.views.main_window --> src.views.scoreboard
+    src.views.main_window --> src.views.school_setup_view
+    src.views.main_window --> src.views.scorer_input
+    src.views.records_standards_view --> src.database.connection
+    src.views.registration_view --> src.database.connection
+    src.views.reports_view --> src.database.connection
+    src.views.reports_view --> src.models.report_model
+    src.views.scheduling_view --> src.views.scheduling.print_preview
+    src.views.scheduling_view --> src.views.scheduling.main_window
+    src.views.school_setup_view --> src.database.connection
+    src.views.school_setup_view --> src.database.sync_foxpro
+    src.views.scoreboard --> src.models.match_model
+    src.views.scorer_input --> src.models.match_model
+    src.views.scorer_input --> src.database.connection
+    src.views.team_view --> src.database.connection
+    src.views
+    src.views.scheduling.championships --> src.views.scheduling.print_preview
+    src.views.scheduling.championships --> src.database.connection
+    src.views.scheduling.lane_distribution --> src.views.scheduling.print_preview
+    src.views.scheduling.lane_distribution --> src.database.connection
+    src.views.scheduling.main_window --> src.views.scheduling.championships
+    src.views.scheduling.main_window --> src.views.scheduling.results_input
+    src.views.scheduling.main_window --> src.views.scheduling.lane_distribution
+    src.views.scheduling.main_window --> src.views.scheduling.semi_finals
+    src.views.scheduling.main_window --> src.views.scheduling.program_prep
+    src.views.scheduling.print_preview-org --> src.database.connection
+    src.views.scheduling.print_preview --> src.database.connection
+    src.views.scheduling.program_prep-org --> src.views.scheduling.print_preview
+    src.views.scheduling.program_prep-org --> src.database.connection
+    src.views.scheduling.program_prep --> src.views.scheduling.print_preview
+    src.views.scheduling.program_prep --> src.database.connection
+    src.views.scheduling.results_input-org --> src.views.scheduling.print_preview
+    src.views.scheduling.results_input-org --> src.database.connection
+    src.views.scheduling.results_input --> src.views.scheduling.print_preview
+    src.views.scheduling.results_input --> src.database.connection
+    src.views.scheduling.semi_finals --> src.views.scheduling.semi_finals_results_input
+    src.views.scheduling.semi_finals --> src.views.scheduling.print_preview
+    src.views.scheduling.semi_finals --> src.database.connection
+    src.views.scheduling.semi_finals_results_input --> src.views.scheduling.print_preview
+    src.views.scheduling.semi_finals_results_input --> src.database.connection
+    src.views.scheduling --> src.views.scheduling.print_preview
+    src.views.scheduling --> src.views.scheduling.main_window
+                </pre>
+            </div>
+        </div>
+
+        <!-- Database Schema Section -->
+        <div id="content-schema" class="hidden space-y-4">
+            <div class="bg-white p-4 rounded-lg border border-slate-200">
+                <p class="text-slate-600 text-sm">This ERD parses defined DB models, primary keys, relationships, and foreign key connections.</p>
+            </div>
+            <div class="diagram-container">
+                <pre class="mermaid">
+erDiagram
+                </pre>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            const modulesTab = document.getElementById('tab-modules');
+            const schemaTab = document.getElementById('tab-schema');
+            const modulesContent = document.getElementById('content-modules');
+            const schemaContent = document.getElementById('content-schema');
+
+            if (tabId === 'modules') {
+                modulesContent.classList.remove('hidden');
+                schemaContent.classList.add('hidden');
+                modulesTab.className = "px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg shadow-sm transition-all";
+                schemaTab.className = "px-5 py-2.5 bg-slate-200 text-slate-700 font-medium rounded-lg hover:bg-slate-300 transition-all";
+            } else {
+                modulesContent.classList.add('hidden');
+                schemaContent.classList.remove('hidden');
+                modulesTab.className = "px-5 py-2.5 bg-slate-200 text-slate-700 font-medium rounded-lg hover:bg-slate-300 transition-all";
+                schemaTab.className = "px-5 py-2.5 bg-indigo-600 text-white font-medium rounded-lg shadow-sm transition-all";
+            }
+        }
+    </script>
+</body>
+</html>
